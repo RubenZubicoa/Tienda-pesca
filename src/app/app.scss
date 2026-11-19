@@ -300,6 +300,9 @@
   letter-spacing: 0.12em;
   font-size: 20px;
   color: rgba(255, 255, 255, 0.9);
+  hyphens: none;
+  word-break: normal;
+  overflow-wrap: normal;
 }
 
 .hex-row {
@@ -383,6 +386,10 @@
   font-size: 14px;
   letter-spacing: 0.02em;
   color: rgba(255, 255, 255, 0.9);
+  text-align: center;
+  hyphens: none;
+  word-break: normal;
+  overflow-wrap: normal;
 }
 
 .hex:hover .hex__frame {
@@ -426,6 +433,9 @@
   font-family: 'Bebas Neue', system-ui, sans-serif;
   letter-spacing: 0.12em;
   font-size: 18px;
+  hyphens: none;
+  word-break: normal;
+  overflow-wrap: normal;
 }
 
 .panel__title--small {

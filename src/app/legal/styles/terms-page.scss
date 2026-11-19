@@ -220,7 +220,8 @@
 .terms__table th,
 .terms__table td {
   padding: 10px 8px;
-  text-align: justify;
+  text-align: left;
+  hyphens: none;
   border-bottom: 1px solid rgba(209, 176, 74, 0.14);
   color: rgba(255, 255, 255, 0.85);
 }

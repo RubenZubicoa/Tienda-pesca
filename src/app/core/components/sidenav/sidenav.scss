@@ -87,6 +87,9 @@
   font-family: 'Bebas Neue', system-ui, sans-serif;
   font-size: 18px;
   letter-spacing: 0.14em;
+  hyphens: none;
+  word-break: normal;
+  overflow-wrap: normal;
 }
 
 .sidenav__group {
@@ -121,6 +124,11 @@
   background: rgba(12, 11, 9, 0.55);
   transition: 160ms ease;
   cursor: pointer;
+  hyphens: none;
+  -webkit-hyphens: none;
+  word-break: normal;
+  overflow-wrap: break-word;
+  white-space: normal;
 }
 
 .sidenav__link--parent {
@@ -166,6 +174,11 @@
 
 .sidenav__linkText {
   text-align: left;
+  hyphens: none;
+  -webkit-hyphens: none;
+  word-break: normal;
+  overflow-wrap: break-word;
+  white-space: normal;
 }
 
 .sidenav__chevron {
