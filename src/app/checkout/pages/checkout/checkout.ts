@@ -140,6 +140,7 @@ export class Checkout implements OnInit {
     address: ['', [Validators.required, Validators.minLength(6)]],
     city: ['', [Validators.required]],
     zip: ['', [Validators.required]],
+    country: [''],
   });
 
   protected readonly paymentElementOptions: StripePaymentElementOptions = {
@@ -165,6 +166,7 @@ export class Checkout implements OnInit {
         email: user.email?.trim() || '',
         phone: user.phone?.trim() || '',
         address: user.address?.trim() || '',
+        country: user.country?.trim() || '',
       });
     });
   }
@@ -293,7 +295,8 @@ export class Checkout implements OnInit {
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
         next: (zones) => {
-          this.shippingZones.set(zones);
+          // Temporal: solo Península hasta mejorar la selección por destino.
+          this.shippingZones.set(zones.filter((zone) => this.isPeninsulaZone(zone.zone)));
           this.shippingLoading.set(false);
 
           const firstOption = this.shippingOptions()[0];
@@ -307,6 +310,16 @@ export class Checkout implements OnInit {
           this.shippingError.set(true);
         },
       });
+  }
+
+  private isPeninsulaZone(zoneName: string): boolean {
+    const normalized = zoneName
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .toLowerCase()
+      .trim();
+
+    return normalized.includes('peninsula');
   }
 
   private buildOrder(method: CheckoutPaymentMethod): AddOrder {

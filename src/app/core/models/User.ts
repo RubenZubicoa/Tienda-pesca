@@ -8,6 +8,7 @@ export type UserDB = {
     password: string;
     role: string;
     dni?: string;
+    country?: string;
     isProfessional?: boolean;
     createdAt?: number;
     updatedAt?: number;
@@ -24,6 +25,7 @@ export interface User {
     role: string;
     password: string;
     dni?: string;
+    country?: string;
     isProfessional?: boolean;
 }
 
@@ -41,6 +43,7 @@ export function mapUserDBToUser(userDB: UserDB): User {
         role: userDB.role,
         password: userDB.password,
         dni: userDB.dni,
+        country: userDB.country,
         isProfessional: userDB.isProfessional === true,
     }
 }

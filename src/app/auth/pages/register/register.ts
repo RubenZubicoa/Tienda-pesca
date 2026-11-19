@@ -35,6 +35,7 @@ export class Register {
       dni: ['', [Validators.required, Validators.pattern(/^[0-9]{8}[A-Za-z]$|^[XYZ][0-9]{7}[A-Za-z]$/i)]],
       phone: ['', [Validators.required, Validators.pattern(/^[0-9+\s()-]{9,15}$/)]],
       email: ['', [Validators.required, Validators.email]],
+      country: [''],
       password: ['', [Validators.required, Validators.minLength(6)]],
       confirmPassword: ['', [Validators.required]],
     },
@@ -51,6 +52,8 @@ export class Register {
     this.successMessage.set('');
     this.isSubmitting.set(true);
 
+    const country = (this.form.value.country ?? '').trim();
+
     const user: AddUser = {
       name: this.form.value.name ?? '',
       lastName: this.form.value.lastName ?? '',
@@ -58,6 +61,7 @@ export class Register {
       phone: this.form.value.phone ?? '',
       email: this.form.value.email ?? '',
       address: '',
+      country: country || undefined,
       role: 'user',
       password: this.form.value.password ?? '',
     }

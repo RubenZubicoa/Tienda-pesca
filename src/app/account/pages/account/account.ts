@@ -33,6 +33,7 @@ export class Account {
     phone: ['', [Validators.required, Validators.pattern(/^[0-9+\s()-]{9,15}$/)]],
     email: ['', [Validators.required, Validators.email]],
     address: ['', [Validators.required, Validators.minLength(5)]],
+    country: [''],
   });
 
   private readonly statusLabels: Record<OrderStatus, string> = {
@@ -67,6 +68,7 @@ export class Account {
         phone: user.phone,
         email: user.email,
         address: user.address,
+        country: user.country ?? '',
       });
     });
   }
@@ -104,7 +106,7 @@ export class Account {
     this.profileMessage.set('');
     this.isSaving.set(true);
 
-    const { name, lastName, phone, address, email } = this.profileForm.getRawValue();
+    const { name, lastName, phone, address, email, country } = this.profileForm.getRawValue();
 
     const newUser: UpdateUser = {
       name,
@@ -112,6 +114,7 @@ export class Account {
       phone,
       address,
       email,
+      country: country.trim() || undefined,
     };
 
     this.userService.updateUser(user.uuid, newUser).pipe(takeUntilDestroyed(this.destroyRef)).subscribe({
