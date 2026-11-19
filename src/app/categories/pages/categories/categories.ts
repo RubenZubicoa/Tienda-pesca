@@ -6,7 +6,6 @@ import { ProductList } from '../../../shared/components/product-list/product-lis
 import { isProductInOffer, Product } from '../../../core/models/Product';
 import { Category } from '../../../core/models/Category';
 import { Brand } from '../../../core/models/Brand';
-import { DEFAULT_MAX_PAGE_SIZE, PaginationRequest } from '../../../core/models/Pagination';
 import { ProductService } from '../../../core/services/product';
 import { BrandService } from '../../../core/services/brand';
 import { CategoryService } from '../../../core/services/category';
@@ -31,8 +30,6 @@ export class Categories implements OnChanges {
   private readonly allProducts = signal<Product[]>([]);
   protected readonly brands = signal<Brand[]>([]);
   protected readonly parentCategory = signal<Category | null>(null);
-  protected readonly page = signal(1);
-  protected readonly pageSize = signal(DEFAULT_MAX_PAGE_SIZE);
 
   protected readonly nameFilter = signal('');
   protected readonly offerFilter = signal<TriFilter>('all');
@@ -108,12 +105,7 @@ export class Categories implements OnChanges {
     });
   });
 
-  protected readonly totalItems = computed(() => this.filteredProducts().length);
-
-  protected readonly products = computed(() => {
-    const start = (this.page() - 1) * this.pageSize();
-    return this.filteredProducts().slice(start, start + this.pageSize());
-  });
+  protected readonly products = computed(() => this.filteredProducts());
 
   constructor() {
     this.brandService
@@ -153,31 +145,22 @@ export class Categories implements OnChanges {
   protected onNameFilter(event: Event): void {
     const value = (event.target as HTMLInputElement).value;
     this.nameFilter.set(value);
-    this.page.set(1);
   }
 
   protected onOfferFilter(event: Event): void {
     this.offerFilter.set((event.target as HTMLSelectElement).value as TriFilter);
-    this.page.set(1);
   }
 
   protected onFeaturedFilter(event: Event): void {
     this.featuredFilter.set((event.target as HTMLSelectElement).value as TriFilter);
-    this.page.set(1);
   }
 
   protected onBrandFilter(event: Event): void {
     this.brandFilter.set((event.target as HTMLSelectElement).value);
-    this.page.set(1);
   }
 
   protected clearFilters(): void {
     this.resetFilters();
-  }
-
-  protected onPageChange(request: PaginationRequest): void {
-    this.page.set(request.page);
-    this.pageSize.set(request.pageSize);
   }
 
   private resetFilters(): void {
@@ -185,6 +168,5 @@ export class Categories implements OnChanges {
     this.offerFilter.set('all');
     this.featuredFilter.set('all');
     this.brandFilter.set('');
-    this.page.set(1);
   }
 }
