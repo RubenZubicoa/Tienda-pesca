@@ -8,32 +8,49 @@
   (keydown.enter)="goToDetail()"
   (keydown.space)="$event.preventDefault(); goToDetail()"
 >
-  <div class="product-card__media">
+  <div class="product-card__stage">
+    <span class="product-card__rail" aria-hidden="true">THE LAKE</span>
+
+    @if (p.price != null) {
+      <span class="product-card__ghost" aria-hidden="true">{{ p.price }}</span>
+    }
+
+    <div class="product-card__shot">
+      <span class="product-card__glow" aria-hidden="true"></span>
+      <span class="product-card__pedestal" aria-hidden="true"></span>
+      <img class="product-card__img" [src]="p.imageUrl" [alt]="p.name" loading="lazy" />
+    </div>
+
+    <span class="product-card__slash" aria-hidden="true"></span>
+
     @if (p.badge) {
       <span class="product-card__badge">{{ p.badge }}</span>
     }
-    <img class="product-card__img" [src]="p.imageUrl" [alt]="p.name" loading="lazy" />
   </div>
 
-  <div class="product-card__body">
-    <h3 class="product-card__name">{{ p.name }}</h3>
+  <div class="product-card__stub">
+    <span class="product-card__perforation" aria-hidden="true"></span>
 
-    <div class="product-card__pricing">
-      <p class="product-card__price">
+    <div class="product-card__stub-main">
+      <h3 class="product-card__name">{{ p.name }}</h3>
+
+      <div class="product-card__meta">
         @if (p.originalPrice != null) {
           <span class="product-card__price-original">{{ p.originalPrice }} €</span>
         }
         @if (p.price != null) {
-          <span class="product-card__price-current">{{ p.price }} €</span>
+          <strong class="product-card__price">{{ p.price }} €</strong>
         }
-      </p>
-
-      @if (p.professionalPrice != null) {
-        <p class="product-card__pro">
-          <span class="product-card__pro-label">Profesional</span>
-          <span class="product-card__pro-value">{{ p.professionalPrice }} €</span>
-        </p>
-      }
+        @if (p.professionalPrice != null) {
+          <span class="product-card__pro">Pro {{ p.professionalPrice }} €</span>
+        }
+      </div>
     </div>
+
+    <span class="product-card__stub-end" aria-hidden="true">
+      <svg viewBox="0 0 24 24" focusable="false">
+        <path d="M5 12h11M12 6l6 6-6 6" />
+      </svg>
+    </span>
   </div>
 </article>
