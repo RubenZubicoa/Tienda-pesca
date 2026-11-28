@@ -2,7 +2,15 @@ import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { map, Observable } from 'rxjs';
 import { environment } from '../../../environments/environment.development';
-import { mapProductDBToProduct, Product, ProductCreate, ProductDB, ProductUpdate, isProductInOffer } from '../models/Product';
+import {
+  mapProductDBToProduct,
+  Product,
+  ProductCreate,
+  ProductDB,
+  ProductUpdate,
+  isProductFeatured,
+  isProductInOffer,
+} from '../models/Product';
 import { PaginationResponse } from '../models/Pagination';
 
 @Injectable({
@@ -21,7 +29,7 @@ export class ProductService {
 
   getFeaturedProducts(): Observable<Product[]> {
     return this.getProducts().pipe(
-      map(products => products.filter(product => product.isFeatured))
+      map(products => products.filter(isProductFeatured))
     );
   }
 

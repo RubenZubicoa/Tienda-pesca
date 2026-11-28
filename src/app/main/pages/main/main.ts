@@ -2,7 +2,7 @@ import { Component, DestroyRef, inject, OnInit, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
 import { ProductList } from '../../../shared/components/product-list/product-list';
-import { isProductInOffer, Product } from '../../../core/models/Product';
+import { isProductFeatured, isProductInOffer, Product } from '../../../core/models/Product';
 import { ProductService } from '../../../core/services/product';
 
 @Component({
@@ -23,8 +23,8 @@ export class Main implements OnInit {
       .getProducts()
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe((products) => {
-        this.mainFeatured.set(products.filter((product) => product.isFeatured));
-        this.seasonOffers.set(products.filter((product) => isProductInOffer(product)));
+        this.mainFeatured.set(products.filter(isProductFeatured));
+        this.seasonOffers.set(products.filter(isProductInOffer));
       });
   }
 }

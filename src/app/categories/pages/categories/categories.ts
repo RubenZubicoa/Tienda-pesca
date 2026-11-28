@@ -3,7 +3,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
 import { catchError, of, ReplaySubject, switchMap } from 'rxjs';
 import { ProductList } from '../../../shared/components/product-list/product-list';
-import { isProductInOffer, Product } from '../../../core/models/Product';
+import { isProductFeatured, isProductInOffer, Product } from '../../../core/models/Product';
 import { Category } from '../../../core/models/Category';
 import { Brand } from '../../../core/models/Brand';
 import { ProductService } from '../../../core/services/product';
@@ -89,11 +89,11 @@ export class Categories implements OnChanges {
         return false;
       }
 
-      if (featured === 'yes' && !product.isFeatured) {
+      if (featured === 'yes' && !isProductFeatured(product)) {
         return false;
       }
 
-      if (featured === 'no' && product.isFeatured) {
+      if (featured === 'no' && isProductFeatured(product)) {
         return false;
       }
 

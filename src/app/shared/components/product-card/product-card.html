@@ -1,33 +1,39 @@
 @let p = product();
 <article
-  class="product-card product-card--compact"
-  aria-label="Oferta"
+  class="product-card"
+  [attr.aria-label]="p.name"
   role="link"
   tabindex="0"
   (click)="goToDetail()"
   (keydown.enter)="goToDetail()"
-  (keydown.space)="goToDetail()"
+  (keydown.space)="$event.preventDefault(); goToDetail()"
 >
+  <div class="product-card__media">
     @if (p.badge) {
-    <span class="badge" aria-hidden="true">{{ p.badge }}</span>
+      <span class="product-card__badge">{{ p.badge }}</span>
     }
     <img class="product-card__img" [src]="p.imageUrl" [alt]="p.name" loading="lazy" />
-    <div class="product-card__meta">
-      <p class="product-card__name">{{ p.name }}</p>
+  </div>
+
+  <div class="product-card__body">
+    <h3 class="product-card__name">{{ p.name }}</h3>
+
+    <div class="product-card__pricing">
       <p class="product-card__price">
         @if (p.originalPrice != null) {
           <span class="product-card__price-original">{{ p.originalPrice }} €</span>
         }
         @if (p.price != null) {
-          <span>{{ p.price }} €</span>
+          <span class="product-card__price-current">{{ p.price }} €</span>
         }
       </p>
+
       @if (p.professionalPrice != null) {
-        <p class="product-card__price product-card__price--professional">
-          <span class="product-card__price-label">Profesional</span>
-          <span>{{ p.professionalPrice }} €</span>
+        <p class="product-card__pro">
+          <span class="product-card__pro-label">Profesional</span>
+          <span class="product-card__pro-value">{{ p.professionalPrice }} €</span>
         </p>
       }
     </div>
-    <button class="btn btn--ghost btn--sm" type="button" (click)="goToDetail()">VER DETALLES</button>
-  </article>
+  </div>
+</article>

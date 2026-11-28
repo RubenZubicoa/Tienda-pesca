@@ -1,15 +1,14 @@
 import { Component, inject, input } from '@angular/core';
 import { Router } from '@angular/router';
-import { CartService } from '../../../core/services/cart';
 
 export interface ProductCardData {
   id: string;
-  name: string,
-  price: number,
-  originalPrice?: number,
-  professionalPrice?: number,
-  badge?: string,
-  imageUrl: string
+  name: string;
+  price: number;
+  originalPrice?: number;
+  professionalPrice?: number;
+  badge?: string;
+  imageUrl: string;
 }
 
 @Component({
@@ -19,9 +18,8 @@ export interface ProductCardData {
   styleUrl: './product-card.scss',
 })
 export class ProductCard {
-  public product = input.required<ProductCardData>()
+  public product = input.required<ProductCardData>();
 
-  private readonly cart = inject(CartService);
   private readonly router = inject(Router);
 
   goToDetail() {

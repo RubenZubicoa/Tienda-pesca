@@ -26,8 +26,8 @@ export type ProductDB = {
     /** Hasta 2 vídeos explicativos del producto. */
     videoUrls?: string[];
     options?: ProductOption;
-    isFeatured?:boolean;
-    isInOffer?: boolean;
+    isFeatured?: boolean | string | null;
+    isInOffer?: boolean | string | null;
     offerPrice?: number;
     professionalPrice?: number;
     createdAt?: number;
@@ -93,12 +93,17 @@ export function mapProductDBToProduct(productDB: ProductDB): Product {
         images: productDB.images,
         videoUrls: mapProductVideos(productDB),
         options: mapProductOptions(productDB.options),
-        isFeatured: productDB.isFeatured,
-        isInOffer: productDB.isInOffer,
+        isFeatured: toStrictBoolean(productDB.isFeatured),
+        isInOffer: toStrictBoolean(productDB.isInOffer),
         offerPrice: typeof productDB.offerPrice === 'number' ? productDB.offerPrice : undefined,
         professionalPrice:
             typeof productDB.professionalPrice === 'number' ? productDB.professionalPrice : undefined,
     }
+}
+
+/** El API a veces envía booleans como string ("true"/"false"); "false" es truthy en JS. */
+function toStrictBoolean(value: unknown): boolean {
+    return value === true || value === 'true';
 }
 
 function mapProductVideos(productDB: ProductDB): string[] | undefined {
@@ -124,6 +129,10 @@ function mapProductOptions(options?: ProductOption | null): ProductOption | unde
             return { id, label, imageUrl };
         }),
     };
+}
+
+export function isProductFeatured(product: Product): boolean {
+    return product.isFeatured === true;
 }
 
 export function isProductInOffer(product: Product): boolean {
