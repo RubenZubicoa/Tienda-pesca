@@ -26,7 +26,7 @@ body {
   font-family: 'Montserrat', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
   font-size: 16px;
   line-height: 1.5;
-  text-align: left;
+  text-align: justify;
   hyphens: none;
   -webkit-hyphens: none;
   word-break: normal;
@@ -48,15 +48,35 @@ h6,
 .detail__section-title,
 .detail__title,
 .checkout__subtitle,
+.checkout__step-kicker,
 .sidenav__title,
 .sidenav__link,
 .sidenav__linkText,
 .nav__link,
-.hex__label {
+.hex__label,
+.category-hero__title,
+.category-sub__label,
+.category-sub__index,
+.product-filters__title,
+.product-card__name,
+.product-card__price,
+.product-card__badge,
+.breadcrumbs,
+.field__label,
+button,
+.btn {
+  text-align: left;
   hyphens: none;
   -webkit-hyphens: none;
   word-break: normal;
   overflow-wrap: normal;
+}
+
+.panel__description,
+p {
+  text-align: justify;
+  hyphens: none;
+  -webkit-hyphens: none;
 }
 
 button,

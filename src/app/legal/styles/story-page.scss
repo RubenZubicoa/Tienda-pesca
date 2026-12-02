@@ -69,6 +69,12 @@
   animation: story-rise 0.75s ease 0.06s both;
 }
 
+.story-hero__lead,
+.story-hero__text,
+.story-panel__text {
+  text-align: justify;
+}
+
 .story-hero__title-accent {
   display: inline-block;
   color: var(--story-gold-2);
@@ -84,7 +90,7 @@
   letter-spacing: 0.03em;
   line-height: 1.25;
   color: rgba(255, 255, 255, 0.9);
-  text-align: left;
+  text-align: justify;
   hyphens: none;
   animation: story-rise 0.75s ease 0.14s both;
 }
@@ -95,7 +101,7 @@
   font-size: 0.95rem;
   line-height: 1.65;
   color: rgba(212, 207, 196, 0.92);
-  text-align: left;
+  text-align: justify;
   hyphens: none;
   animation: story-rise 0.75s ease 0.22s both;
 }
@@ -165,7 +171,7 @@
   font-size: 0.98rem;
   line-height: 1.7;
   color: rgba(232, 226, 214, 0.9);
-  text-align: left;
+  text-align: justify;
   hyphens: none;
 }
 

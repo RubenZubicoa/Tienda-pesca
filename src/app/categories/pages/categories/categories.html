@@ -1,140 +1,158 @@
 @let c = category();
 
-@if (hasSubcategories()) {
-  <section class="panel category-page category-hub" [attr.aria-label]="c.label">
-    <nav class="breadcrumbs" aria-label="Migas de pan">
-      @for (crumb of breadcrumbs(); track $index; let last = $last) {
-        @if (!last && crumb.link) {
-          <a class="breadcrumbs__link" [routerLink]="crumb.link">{{ crumb.label }}</a>
-          <span class="breadcrumbs__sep" aria-hidden="true">/</span>
-        } @else {
-          <span class="breadcrumbs__current" [attr.aria-current]="last ? 'page' : null">
-            {{ crumb.label }}
-          </span>
-        }
+<section class="category-page" [attr.aria-label]="c.label">
+  <nav class="breadcrumbs" aria-label="Migas de pan">
+    @for (crumb of breadcrumbs(); track $index; let last = $last) {
+      @if (!last && crumb.link) {
+        <a class="breadcrumbs__link" [routerLink]="crumb.link">{{ crumb.label }}</a>
+        <span class="breadcrumbs__sep" aria-hidden="true">/</span>
+      } @else {
+        <span class="breadcrumbs__current" [attr.aria-current]="last ? 'page' : null">
+          {{ crumb.label }}
+        </span>
       }
-    </nav>
+    }
+  </nav>
 
-    <h1 class="panel__title">{{ c.label }}</h1>
-    @if (c.description) {
-      <p class="panel__description">{{ c.description }}</p>
-    }
-    @if (c.image) {
-      <figure class="category-image">
-        <img class="category-image__img" [src]="c.image" [alt]="c.label" />
-      </figure>
-    }
-    <div class="category-hub__actions">
-      @for (child of c.children; track child.uuid) {
-        <a
-          class="btn btn--primary category-hub__btn"
-          [routerLink]="['/categories', subcategoryParentUuid(), 'subcategories', child.uuid]"
-        >
-          {{ child.label }}
-        </a>
+  <header class="category-hero" [class.category-hero--no-image]="!c.image">
+    <span class="category-hero__fold" aria-hidden="true"></span>
+    <span class="category-hero__rail" aria-hidden="true">THE LAKE</span>
+    <span class="category-hero__ghost" aria-hidden="true">{{ c.label }}</span>
+    <span class="category-hero__grain" aria-hidden="true"></span>
+
+    <div class="category-hero__main">
+      <div class="category-hero__copy">
+        <h1 class="category-hero__title">
+          <span class="category-hero__title-text">{{ c.label }}</span>
+          <span class="category-hero__title-line" aria-hidden="true"></span>
+        </h1>
+        @if (c.description) {
+          <p class="category-hero__text">{{ c.description }}</p>
+        }
+      </div>
+
+      @if (c.image) {
+        <div class="category-hero__split" aria-hidden="true">
+          <span class="category-hero__perforation"></span>
+        </div>
+        <figure class="category-hero__media">
+          <span class="category-hero__veil"></span>
+          <span class="category-hero__glow"></span>
+          <span class="category-hero__mark category-hero__mark--tl"></span>
+          <span class="category-hero__mark category-hero__mark--tr"></span>
+          <span class="category-hero__mark category-hero__mark--bl"></span>
+          <span class="category-hero__mark category-hero__mark--br"></span>
+          <span class="category-hero__slash"></span>
+          <img class="category-hero__img" [src]="c.image" [alt]="c.label" />
+        </figure>
       }
     </div>
-  </section>
-} @else {
-  <section class="panel category-page" [attr.aria-label]="c.label">
-    <nav class="breadcrumbs" aria-label="Migas de pan">
-      @for (crumb of breadcrumbs(); track $index; let last = $last) {
-        @if (!last && crumb.link) {
-          <a class="breadcrumbs__link" [routerLink]="crumb.link">{{ crumb.label }}</a>
-          <span class="breadcrumbs__sep" aria-hidden="true">/</span>
-        } @else {
-          <span class="breadcrumbs__current" [attr.aria-current]="last ? 'page' : null">
-            {{ crumb.label }}
-          </span>
+  </header>
+
+  @if (hasSubcategories()) {
+    <section class="category-subs" aria-label="Subcategorías">
+      <div class="category-subs__grid">
+        @for (child of c.children; track child.uuid; let i = $index) {
+          <a
+            class="category-sub"
+            [routerLink]="['/categories', subcategoryParentUuid(), 'subcategories', child.uuid]"
+          >
+            <span class="category-sub__index" aria-hidden="true">
+              {{ i + 1 < 10 ? '0' + (i + 1) : i + 1 }}
+            </span>
+            <span class="category-sub__body">
+              <span class="category-sub__label">{{ child.label }}</span>
+              @if (child.description) {
+                <span class="category-sub__desc">{{ child.description }}</span>
+              }
+            </span>
+            <span class="category-sub__arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24" focusable="false">
+                <path d="M5 12h12M13 6l6 6-6 6" />
+              </svg>
+            </span>
+          </a>
         }
-      }
-    </nav>
-
-    <header class="category-heading">
-      <h1 class="panel__title">{{ c.label }}</h1>
-      @if (c.description) {
-        <p class="panel__description">{{ c.description }}</p>
-      }
-    </header>
-
-    @if (c.image) {
-      <figure class="category-image">
-        <img class="category-image__img" [src]="c.image" [alt]="c.label" />
-      </figure>
-    }
-
-    <section class="product-filters" aria-label="Filtros de productos">
-      <div class="product-filters__header">
-        <h2 class="product-filters__title">Filtros</h2>
-        <button class="btn btn--ghost btn--sm" type="button" (click)="clearFilters()">
-          Limpiar filtros
-        </button>
-      </div>
-
-      <div class="product-filters__grid">
-        <label class="field" for="filter-name">
-          <span class="field__label">Nombre</span>
-          <input
-            id="filter-name"
-            class="field__input"
-            type="search"
-            placeholder="Buscar por nombre…"
-            [value]="nameFilter()"
-            (input)="onNameFilter($event)"
-          />
-        </label>
-
-        <label class="field" for="filter-offer">
-          <span class="field__label">En oferta</span>
-          <select
-            id="filter-offer"
-            class="field__control"
-            [value]="offerFilter()"
-            (change)="onOfferFilter($event)"
-          >
-            <option value="all">Todos</option>
-            <option value="yes">Sí</option>
-            <option value="no">No</option>
-          </select>
-        </label>
-
-        <label class="field" for="filter-featured">
-          <span class="field__label">Destacado</span>
-          <select
-            id="filter-featured"
-            class="field__control"
-            [value]="featuredFilter()"
-            (change)="onFeaturedFilter($event)"
-          >
-            <option value="all">Todos</option>
-            <option value="yes">Sí</option>
-            <option value="no">No</option>
-          </select>
-        </label>
-
-        <label class="field" for="filter-brand">
-          <span class="field__label">Marca</span>
-          <select
-            id="filter-brand"
-            class="field__control"
-            [value]="brandFilter()"
-            (change)="onBrandFilter($event)"
-          >
-            <option value="">Todas</option>
-            @for (brand of brands(); track brand.uuid) {
-              <option [value]="brand.uuid">{{ brand.name }}</option>
-            }
-          </select>
-        </label>
       </div>
     </section>
+  } @else {
+    <section class="category-catalog" aria-label="Catálogo de productos">
+      <section class="product-filters" aria-label="Filtros de productos">
+        <div class="product-filters__header">
+          <div>
+            <h2 class="product-filters__title">Filtros</h2>
+            <p class="product-filters__hint">Afinar el catálogo</p>
+          </div>
+          <button class="btn btn--ghost btn--sm" type="button" (click)="clearFilters()">
+            Limpiar
+          </button>
+        </div>
 
-    <app-product-list
-      [products]="products()"
-      [columns]="4"
-      [title]="c.label"
-      [showHeader]="false"
-      [framed]="false"
-    ></app-product-list>
-  </section>
-}
+        <div class="product-filters__grid">
+          <label class="field" for="filter-name">
+            <span class="field__label">Nombre</span>
+            <input
+              id="filter-name"
+              class="field__input"
+              type="search"
+              placeholder="Buscar por nombre…"
+              [value]="nameFilter()"
+              (input)="onNameFilter($event)"
+            />
+          </label>
+
+          <label class="field" for="filter-offer">
+            <span class="field__label">En oferta</span>
+            <select
+              id="filter-offer"
+              class="field__control"
+              [value]="offerFilter()"
+              (change)="onOfferFilter($event)"
+            >
+              <option value="all">Todos</option>
+              <option value="yes">Sí</option>
+              <option value="no">No</option>
+            </select>
+          </label>
+
+          <label class="field" for="filter-featured">
+            <span class="field__label">Destacado</span>
+            <select
+              id="filter-featured"
+              class="field__control"
+              [value]="featuredFilter()"
+              (change)="onFeaturedFilter($event)"
+            >
+              <option value="all">Todos</option>
+              <option value="yes">Sí</option>
+              <option value="no">No</option>
+            </select>
+          </label>
+
+          <label class="field" for="filter-brand">
+            <span class="field__label">Marca</span>
+            <select
+              id="filter-brand"
+              class="field__control"
+              [value]="brandFilter()"
+              (change)="onBrandFilter($event)"
+            >
+              <option value="">Todas</option>
+              @for (brand of brands(); track brand.uuid) {
+                <option [value]="brand.uuid">{{ brand.name }}</option>
+              }
+            </select>
+          </label>
+        </div>
+      </section>
+
+      <app-product-list
+        [products]="products()"
+        [columns]="4"
+        [title]="c.label"
+        [showHeader]="false"
+        [framed]="false"
+      ></app-product-list>
+    </section>
+  }
+</section>
