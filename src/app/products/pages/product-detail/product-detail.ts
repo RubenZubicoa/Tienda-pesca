@@ -45,6 +45,17 @@ export class ProductDetail {
   protected readonly loading = signal<boolean>(true);
   protected readonly selectedImageIndex = signal(0);
 
+  protected readonly backNav = computed(() => {
+    const crumbs = this.breadcrumbs();
+    for (let i = crumbs.length - 1; i >= 0; i--) {
+      const crumb = crumbs[i];
+      if (crumb.link) {
+        return { link: crumb.link, label: crumb.label };
+      }
+    }
+    return { link: ['/'], label: 'Inicio' };
+  });
+
   protected readonly options = computed(() => this.product()?.options ?? null);
   protected readonly selectedOptionId = signal('');
   protected readonly colorError = signal('');

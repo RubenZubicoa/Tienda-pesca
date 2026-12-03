@@ -17,6 +17,13 @@ type Breadcrumb = {
   link?: string | any[];
 };
 
+type SiblingLink = {
+  uuid: string;
+  label: string;
+  active: boolean;
+  link: any[];
+};
+
 @Component({
   selector: 'app-categories',
   imports: [ProductList, RouterLink],
@@ -51,6 +58,11 @@ export class Categories implements OnChanges {
     () => this.parentCategoryUuid() || this.category().uuid,
   );
 
+  protected readonly parentLink = computed(() => {
+    const parentUuid = this.parentCategoryUuid();
+    return parentUuid ? ['/categories', parentUuid] : null;
+  });
+
   protected readonly breadcrumbs = computed((): Breadcrumb[] => {
     const current = this.category();
     const parentUuid = this.parentCategoryUuid();
@@ -68,6 +80,23 @@ export class Categories implements OnChanges {
 
     crumbs.push({ label: current.label });
     return crumbs;
+  });
+
+  protected readonly siblingLinks = computed((): SiblingLink[] => {
+    const parent = this.parentCategory();
+    const parentUuid = this.parentCategoryUuid();
+    const currentUuid = this.category().uuid;
+
+    if (!parentUuid || !parent?.children?.length) {
+      return [];
+    }
+
+    return parent.children.map((child) => ({
+      uuid: child.uuid,
+      label: child.label,
+      active: child.uuid === currentUuid,
+      link: ['/categories', parentUuid, 'subcategories', child.uuid],
+    }));
   });
 
   protected readonly filteredProducts = computed(() => {
@@ -106,6 +135,10 @@ export class Categories implements OnChanges {
   });
 
   protected readonly products = computed(() => this.filteredProducts());
+
+  protected readonly productCount = computed(() => this.filteredProducts().length);
+
+  protected readonly totalProductCount = computed(() => this.allProducts().length);
 
   constructor() {
     this.brandService

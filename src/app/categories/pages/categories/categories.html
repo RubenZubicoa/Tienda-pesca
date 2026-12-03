@@ -1,18 +1,29 @@
 @let c = category();
 
 <section class="category-page" [attr.aria-label]="c.label">
-  <nav class="breadcrumbs" aria-label="Migas de pan">
-    @for (crumb of breadcrumbs(); track $index; let last = $last) {
-      @if (!last && crumb.link) {
-        <a class="breadcrumbs__link" [routerLink]="crumb.link">{{ crumb.label }}</a>
-        <span class="breadcrumbs__sep" aria-hidden="true">/</span>
-      } @else {
-        <span class="breadcrumbs__current" [attr.aria-current]="last ? 'page' : null">
-          {{ crumb.label }}
-        </span>
+  <div class="category-trail">
+    <nav class="breadcrumbs" aria-label="Migas de pan">
+      @for (crumb of breadcrumbs(); track $index; let last = $last) {
+        @if (!last && crumb.link) {
+          <a class="breadcrumbs__link" [routerLink]="crumb.link">{{ crumb.label }}</a>
+          <span class="breadcrumbs__sep" aria-hidden="true">/</span>
+        } @else {
+          <span class="breadcrumbs__current" [attr.aria-current]="last ? 'page' : null">
+            {{ crumb.label }}
+          </span>
+        }
       }
+    </nav>
+
+    @if (parentLink(); as backLink) {
+      <a class="category-trail__back" [routerLink]="backLink">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M15 6 9 12l6 6" />
+        </svg>
+        <span>Volver a {{ parentCategory()?.label || 'categoría' }}</span>
+      </a>
     }
-  </nav>
+  </div>
 
   <header class="category-hero" [class.category-hero--no-image]="!c.image">
     <span class="category-hero__fold" aria-hidden="true"></span>
@@ -49,6 +60,25 @@
     </div>
   </header>
 
+  @if (siblingLinks().length > 0) {
+    <nav class="category-switcher" aria-label="Otras secciones de esta categoría">
+      <p class="category-switcher__label">Secciones</p>
+      <div class="category-switcher__list" role="list">
+        @for (sibling of siblingLinks(); track sibling.uuid) {
+          <a
+            class="category-switcher__item"
+            role="listitem"
+            [routerLink]="sibling.link"
+            [class.category-switcher__item--active]="sibling.active"
+            [attr.aria-current]="sibling.active ? 'page' : null"
+          >
+            {{ sibling.label }}
+          </a>
+        }
+      </div>
+    </nav>
+  }
+
   @if (hasSubcategories()) {
     <section class="category-subs" aria-label="Subcategorías">
       <div class="category-subs__grid">
@@ -77,6 +107,25 @@
     </section>
   } @else {
     <section class="category-catalog" aria-label="Catálogo de productos">
+      <div class="category-catalog__toolbar">
+        <div class="category-catalog__context">
+          <p class="category-catalog__count">
+            @if (productCount() === totalProductCount()) {
+              <strong>{{ productCount() }}</strong> productos
+            } @else {
+              <strong>{{ productCount() }}</strong> de {{ totalProductCount() }} productos
+            }
+          </p>
+          <p class="category-catalog__place">en {{ c.label }}</p>
+        </div>
+
+        @if (parentLink(); as backLink) {
+          <a class="category-catalog__parent" [routerLink]="backLink">
+            Ver todas las secciones
+          </a>
+        }
+      </div>
+
       <section class="product-filters" aria-label="Filtros de productos">
         <div class="product-filters__header">
           <div>

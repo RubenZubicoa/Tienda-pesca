@@ -7,18 +7,27 @@
   } @else {
   @let p = product()!;
 
-  <nav class="breadcrumbs" aria-label="Migas de pan">
-    @for (crumb of breadcrumbs(); track $index; let last = $last) {
-      @if (!last && crumb.link) {
-        <a class="breadcrumbs__link" [routerLink]="crumb.link">{{ crumb.label }}</a>
-        <span class="breadcrumbs__sep" aria-hidden="true">/</span>
-      } @else {
-        <span class="breadcrumbs__current" [attr.aria-current]="last ? 'page' : null">
-          {{ crumb.label }}
-        </span>
+  <div class="product-trail">
+    <nav class="breadcrumbs" aria-label="Migas de pan">
+      @for (crumb of breadcrumbs(); track $index; let last = $last) {
+        @if (!last && crumb.link) {
+          <a class="breadcrumbs__link" [routerLink]="crumb.link">{{ crumb.label }}</a>
+          <span class="breadcrumbs__sep" aria-hidden="true">/</span>
+        } @else {
+          <span class="breadcrumbs__current" [attr.aria-current]="last ? 'page' : null">
+            {{ crumb.label }}
+          </span>
+        }
       }
-    }
-  </nav>
+    </nav>
+
+    <a class="product-trail__back" [routerLink]="backNav().link">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="M15 6 9 12l6 6" />
+      </svg>
+      <span>Volver a {{ backNav().label }}</span>
+    </a>
+  </div>
 
   <div class="detail">
     <div class="detail__gallery" aria-label="Galería y descripción">
